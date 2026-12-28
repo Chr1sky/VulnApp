@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Panel administratora</h1>
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Login</th>
+        <th>Rola</th>
+    </tr>
+    {% for user in users %}
+    <tr>
+        <td>{{ user.id }}</td>
+        <td>{{ user.username }}</td>
+        <td>{{ user.role }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

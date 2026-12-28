@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <title>VulnApp</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <nav>
+        <a href="{{ url_for('index') }}" style="font-size: 1.2rem; font-weight: bold; color: white;">VulnApp</a>
+        {% if session.user_id %}
+        <a href="{{ url_for('notes') }}">Moje notatki</a>
+        <a href="{{ url_for('new_note') }}">+ Nowa</a>
+        <a href="{{ url_for('admin') }}">Admin</a>
+        <span>Zalogowany: {{ session.username }}</span>
+        <a href="{{ url_for('logout') }}" style="color: #e74c3c;">Wyloguj</a>
+        {% else %}
+        <a href="{{ url_for('login') }}">Logowanie</a>
+        <a href="{{ url_for('register') }}">Rejestracja</a>
+        {% endif %}
+    </nav>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    <footer>
+        VulnApp &copy; 2026 - Środowisko laboratoryjne
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,37 @@
+services:
+  vulnapp:
+    build: .
+    container_name: vulnapp
+    networks:
+      - lab
+    expose:
+      - "5000"
+    volumes:
+      - db_data:/app/data
+    restart: unless-stopped
+
+  waf:
+    image: owasp/modsecurity-crs:apache
+    container_name: waf
+    networks:
+      - lab
+    ports:
+      - "127.0.0.1:8082:8080"
+    volumes:
+      - ./custom-rules.conf:/etc/modsecurity.d/owasp-crs/rules/custom-rules.conf:ro
+    environment:
+      - BACKEND=http://vulnapp:5000
+      - MODSEC_RULE_ENGINE=On
+      - BLOCKING_PARANOIA=3
+      - DETECTION_PARANOIA=3
+      - TZ=Europe/Warsaw
+    depends_on:
+      - vulnapp
+    restart: unless-stopped
+
+networks:
+  lab:
+    driver: bridge
+
+volumes:
+  db_data:
