@@ -98,13 +98,23 @@ Poziomy paranoi
 
 VulnApp/
 ├── docker-compose.yml
+
 ├── Dockerfile
+
 ├── app.py # aplikacja Flask (VulnApp)
+
 ├── models.py # warstwa dostępu do bazy SQLite
+
 ├── init_db.py # inicjalizacja bazy danymi seedowymi
+
 ├── attack.py # moduł symulacji ataków
+
 ├── analyze.py # moduł korelacji i analizy wyników
+
 ├── custom-rules.conf # reguły własne ModSecurity
+
 ├── requirements.txt
+
 ├── wyniki_atakow.csv # wyniki symulacji (generowane)
+
 └── README.md
