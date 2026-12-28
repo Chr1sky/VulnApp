@@ -97,6 +97,7 @@ Poziomy paranoi
 ### 8. Struktura Projektu
 
 VulnApp/
+
 ├── docker-compose.yml
 
 ├── Dockerfile
